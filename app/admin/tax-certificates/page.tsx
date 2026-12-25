@@ -179,14 +179,14 @@ export default async function AdminTaxCertificatesPage({
             </div>
 
             {/* Right Visual Photo Panel */}
-            <div className="relative hidden min-h-[165px] bg-gradient-to-br from-blue-900 via-blue-800 to-slate-900 md:block">
+            <div className="relative hidden min-h-[175px] overflow-hidden bg-[#093C5D] md:block">
               <img
-                src="/images/community-banner.jpg"
+                src="/images/slide-1.jpg"
                 alt="Lhak-Sam Community Support"
-                className="h-full w-full object-cover opacity-55 mix-blend-luminosity"
+                className="h-full w-full object-cover opacity-70"
               />
-              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-slate-950/80 via-slate-900/30 to-transparent p-5 text-white">
-                <p className="text-xs font-medium text-blue-200">
+              <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#093C5D]/95 via-[#093C5D]/40 to-transparent p-5 text-white">
+                <p className="text-xs font-medium text-amber-200">
                   CSOA/PBO-10 • Tax Exempt: LAX-00012
                 </p>
                 <p className="mt-0.5 text-sm font-semibold">
@@ -194,6 +194,7 @@ export default async function AdminTaxCertificatesPage({
                 </p>
               </div>
             </div>
+
           </div>
         </section>
 
