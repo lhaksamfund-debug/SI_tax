@@ -16,6 +16,7 @@ export default function DonorCertificateRequestPage() {
   const [salutation, setSalutation] = useState<'Mr.' | 'Ms.' | 'Mrs.'>('Mr.');
   const [fullName, setFullName] = useState('');
   const [cidNumber, setCidNumber] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState('');
   const [bobAccount, setBobAccount] = useState('');
   const [email, setEmail] = useState('');
   const [monthlyAmount, setMonthlyAmount] = useState('');
@@ -27,11 +28,11 @@ export default function DonorCertificateRequestPage() {
   const [fieldErrors, setFieldErrors] = useState<{
     fullName?: string;
     cidNumber?: string;
+    phoneNumber?: string;
     bobAccount?: string;
     monthlyAmount?: string;
     email?: string;
   }>({});
-
   const [statusModalOpen, setStatusModalOpen] = useState(false);
   const [lookupCid, setLookupCid] = useState('');
   const [lookupLoading, setLookupLoading] = useState(false);
@@ -52,6 +53,7 @@ export default function DonorCertificateRequestPage() {
 
     const cleanName = fullName.trim().replace(/\s+/g, ' ');
     const cleanCid = cidNumber.trim();
+    const cleanPhone = phoneNumber.trim();
     const cleanBob = bobAccount.trim();
     const cleanAmount = monthlyAmount.trim();
     const amountNum = Number(cleanAmount);
@@ -66,6 +68,11 @@ export default function DonorCertificateRequestPage() {
     if (!/^[1-9]\d{10}$/.test(cleanCid)) {
       newErrors.cidNumber = 'please enter correct CID number';
     }
+
+    if (!/^(17|77)\d{6}$/.test(cleanPhone)) {
+      newErrors.phoneNumber = 'please enter valid 8-digit mobile number (17/77)';
+    }
+
 
     if (cleanBob) {
       if (cleanBob.startsWith('0')) {
@@ -97,6 +104,7 @@ export default function DonorCertificateRequestPage() {
       salutation,
       fullName: cleanName,
       cidNumber: cleanCid,
+      phoneNumber: cleanPhone,
       bobAccount: cleanBob || null,
       email: cleanEmail,
       monthlyAmount: amountNum,
@@ -299,6 +307,7 @@ export default function DonorCertificateRequestPage() {
                         setSubmitted(false);
                         setFullName('');
                         setCidNumber('');
+                        setPhoneNumber('');
                         setBobAccount('');
                         setEmail('');
                         setMonthlyAmount('');
@@ -427,7 +436,53 @@ export default function DonorCertificateRequestPage() {
                     </div>
                     <div>
                       <label className="block text-sm font-semibold text-[#093C5D]">
+                        Mobile Phone Number
+                      </label>
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={8}
+                        required
+                        value={phoneNumber}
+                        onChange={(e) => {
+                          const digitsOnly = e.target.value.replace(/\D/g, '');
+                          setPhoneNumber(digitsOnly);
+                          if (
+                            digitsOnly.length > 0 &&
+                            !/^(1|7|17\d*|77\d*)$/.test(digitsOnly)
+                          ) {
+                            setFieldErrors((prev) => ({
+                              ...prev,
+                              phoneNumber: 'please enter valid 8-digit mobile number (17/77)',
+                            }));
+                          } else {
+                            setFieldErrors((prev) => ({
+                              ...prev,
+                              phoneNumber: undefined,
+                            }));
+                          }
+                        }}
+                        placeholder="e.g. 17123456 or 77123456"
+                        className={`mt-1.5 w-full rounded-xl border bg-white px-3.5 py-2.5 font-mono text-base sm:text-sm focus:outline-none ${
+                          fieldErrors.phoneNumber
+                            ? 'border-red-500 focus:border-red-600'
+                            : 'border-slate-300 focus:border-[#093C5D]'
+                        }`}
+                      />
+                      <div
+                        className={`overflow-hidden text-xs font-medium text-red-600 transition-all duration-300 ease-in-out ${
+                          fieldErrors.phoneNumber
+                            ? 'mt-1 max-h-10 opacity-100'
+                            : 'max-h-0 opacity-0'
+                        }`}
+                      >
+                        {fieldErrors.phoneNumber}
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-semibold text-[#093C5D]">
                         Bank of Bhutan (BoB) Account Number{' '}
+
                         <span className="font-normal text-slate-500">(Optional)</span>
                       </label>
                       <input

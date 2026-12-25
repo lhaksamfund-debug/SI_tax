@@ -3,7 +3,7 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { CertificateActionButtons } from '@/components/admin/CertificateActionButtons';
-
+import { LogoutButton } from '@/components/admin/LogoutButton';
 export const dynamic = 'force-dynamic';
 
 export default async function AdminTaxCertificatesPage({
@@ -122,18 +122,20 @@ export default async function AdminTaxCertificatesPage({
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <Link
               href="/"
               target="_blank"
-              className="hidden text-xs font-medium text-slate-600 hover:text-blue-700 sm:inline-block"
+              className="hidden text-xs font-medium text-slate-600 hover:text-[#093C5D] sm:inline-block"
             >
               Public Donor Form ↗
             </Link>
-            <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-600">
+            <span className="hidden rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-600 md:inline-block">
               {user.email}
             </span>
+            <LogoutButton />
           </div>
+
         </div>
       </header>
 
@@ -255,6 +257,7 @@ export default async function AdminTaxCertificatesPage({
           <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
             <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
+                <th className="px-4 py-3.5">Applied Date</th>
                 <th className="px-4 py-3.5">Donor Name</th>
                 <th className="px-4 py-3.5">CID Number</th>
                 <th className="px-4 py-3.5">Phone</th>
