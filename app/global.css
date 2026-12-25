@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: pageFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-animate] {
+  animation: cardReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+[data-animate-delay="1"] {
+  animation-delay: 120ms;
+}
+
+[data-animate-delay="2"] {
+  animation-delay: 240ms;
+}
+
+[data-animate-delay="3"] {
+  animation-delay: 360ms;
+}
+
+.card-hover {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -10px rgba(9, 60, 93, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-enter,
+  [data-animate] {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
