@@ -43,7 +43,7 @@ export async function GET(request: Request) {
 
   const zip = new JSZip();
   const csvRows = [
-    ['Ref Number', 'Issued Date', 'Salutation', 'Full Name', 'CID', 'BoB Account', 'Monthly (Nu.)', 'Annual Total (Nu.)', 'Email', 'Status'].join(','),
+    ['Ref Number', 'Issued Date', 'Salutation', 'Full Name', 'CID', 'Phone', 'BoB Account', 'Monthly (Nu.)', 'Annual Total (Nu.)', 'Email', 'Status'].join(','),
   ];
 
   for (const rec of records) {
@@ -54,6 +54,7 @@ export async function GET(request: Request) {
         rec.salutation,
         `"${rec.full_name.replace(/"/g, '""')}"`,
         rec.cid_number,
+        rec.phone_number || '',
         rec.bob_account_number || '',
         rec.monthly_amount,
         Number(rec.monthly_amount) * 12,

@@ -13,6 +13,7 @@ export interface SubmitRequestInput {
   salutation: 'Mr.' | 'Ms.' | 'Mrs.';
   fullName: string;
   cidNumber: string;
+  phoneNumber: string;
   bobAccount?: string | null;
   email: string;
   monthlyAmount: number;
@@ -21,7 +22,9 @@ export interface SubmitRequestInput {
 export async function submitDonorCertificateRequest(input: SubmitRequestInput) {
   try {
     const cleanName = input.fullName.trim().replace(/\s+/g, ' ');
+
     const cleanCid = input.cidNumber.trim();
+    const cleanPhone = input.phoneNumber.trim();
     const cleanBob = input.bobAccount ? input.bobAccount.trim() : null;
     const cleanEmail = input.email.trim().toLowerCase();
     const amountNum = Number(input.monthlyAmount);
@@ -33,6 +36,10 @@ export async function submitDonorCertificateRequest(input: SubmitRequestInput) {
     if (!/^[1-9]\d{10}$/.test(cleanCid)) {
       return { success: false, error: 'Please enter a valid 11-digit CID number.' };
     }
+    if (!/^(17|77)\d{6}$/.test(cleanPhone)) {
+      return { success: false, error: 'Please enter a valid 8-digit Bhutanese mobile number (starting with 17 or 77).' };
+    }
+
     if (cleanBob && !/^[1-9]\d{8}$/.test(cleanBob)) {
       return { success: false, error: 'If provided, BoB account number must be 9 digits and not start with 0.' };
     }
@@ -77,6 +84,7 @@ export async function submitDonorCertificateRequest(input: SubmitRequestInput) {
         salutation: input.salutation,
         full_name: cleanName,
         cid_number: cleanCid,
+        phone_number: cleanPhone,
         bob_account_number: cleanBob || null,
         email: cleanEmail,
         monthly_amount: amountNum,

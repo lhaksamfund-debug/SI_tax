@@ -255,9 +255,9 @@ export default async function AdminTaxCertificatesPage({
           <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
             <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
               <tr>
-                <th className="px-4 py-3.5">Applied Date</th>
                 <th className="px-4 py-3.5">Donor Name</th>
                 <th className="px-4 py-3.5">CID Number</th>
+                <th className="px-4 py-3.5">Phone</th>
                 <th className="px-4 py-3.5">BoB Account No.</th>
                 <th className="px-4 py-3.5">Monthly (Nu.)</th>
                 <th className="px-4 py-3.5">Email</th>
@@ -268,7 +268,7 @@ export default async function AdminTaxCertificatesPage({
             <tbody className="divide-y divide-slate-200">
               {!requests || requests.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-10 text-center text-slate-500">
+                  <td colSpan={9} className="px-4 py-10 text-center text-slate-500">
                     No {filterStatus !== 'all' ? filterStatus : ''} certificate requests found.
                   </td>
                 </tr>
@@ -287,6 +287,9 @@ export default async function AdminTaxCertificatesPage({
                     </td>
                     <td className="whitespace-nowrap px-4 py-3.5 font-mono text-slate-700">
                       {req.cid_number}
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3.5 font-mono text-slate-700">
+                      {req.phone_number || '—'}
                     </td>
                     <td className="whitespace-nowrap px-4 py-3.5 font-mono">
                       {req.bob_account_number ? (
