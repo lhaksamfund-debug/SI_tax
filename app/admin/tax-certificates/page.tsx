@@ -201,7 +201,7 @@ export default async function AdminTaxCertificatesPage({
               </div>
               <div className="relative min-h-[140px] overflow-hidden rounded-lg">
                 <img
-                  src="/images/slide-10.jpg"
+                  src="/images/slide-12.jpg"
                   alt="Advocacy & Support"
                   className="h-full w-full object-cover transition duration-500 hover:scale-105"
                 />
